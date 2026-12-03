@@ -12,7 +12,7 @@ The game combines geography, strategy, and randomness to create an entertaining 
 ![Game1](images/Game1.png)
 
 ### Country Selection
-![Game2](images/Game 2.png)
+![Game2](images/Game2.png)
 
 
 ## ✨ Features

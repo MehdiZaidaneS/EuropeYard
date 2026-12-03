@@ -38,14 +38,22 @@ async function updatePlayerLocationMarker(location) {
     } else if (playerLocation === "Ireland") {
         L.marker([53.58, -8.11]).addTo(markerGroup).bindPopup(`You are currently in ${playerLocation}.`);
     } else {
-        const url = `https://restcountries.com/v3.1/name/${playerLocation}` //API to get countries LAT and LONG
+        const url = `https://api.restcountries.com/countries/v5?q=${playerLocation}`; //API to get countries LAT and LONG
         try {
-            const response = await fetch(url);
+            const response = await fetch(url, {
+                headers: {
+                    "Authorization": "Bearer rc_live_5c1ca315a81b49709d37a10b01c116fa"
+                }
+            });
             const json_data = await response.json();
-            const latlng = json_data[0]["latlng"] //Saves the lat and long fetched.
-            L.marker(latlng).addTo(markerGroup).bindPopup(`You are currently in ${playerLocation}.`); //Added marker in the location.
+            console.log(json_data)
+            //const latlng = json_data[0]["latlng"] //Saves the lat and long fetched.
+            const lat = json_data.data.objects[0].coordinates.lat;
+            const lng = json_data.data.objects[0].coordinates.lng;
+            console.log(lat + lng);
+            L.marker([lat, lng]).addTo(markerGroup).bindPopup(`You are currently in ${playerLocation}.`); //Added marker in the location.
         } catch (error) {
-            console.log("error.message")
+            console.log(error.message)
         }
 
     }
@@ -114,12 +122,19 @@ async function markPossibleDestinations(destinations, icon, vehicleTicket, vehic
                 moveTo(vehicleTicket, vehicle, destination)
             })
         } else {
-            const url = `https://restcountries.com/v3.1/name/${destination}`
+            const url = `https://api.restcountries.com/countries/v5?q=${playerLocation}`;
             try {
-                const response = await fetch(url);
+                const response = await fetch(url, {
+                    headers: {
+                        "Authorization": "Bearer rc_live_5c1ca315a81b49709d37a10b01c116fa"
+                    }
+                });
                 const json_data = await response.json();
-                const latlng = json_data[0]["latlng"]
-                L.marker(latlng).addTo(markerGroup).setIcon(icon).on("click", function (e) {
+                console.log(json_data)
+
+                const lat = json_data.data.objects[0].coordinates.lat;
+                const lng = json_data.data.objects[0].coordinates.lng;
+                L.marker([lat, lng]).addTo(markerGroup).setIcon(icon).on("click", function (e) {
                     createRandomMsg()
                     moveTo(vehicleTicket, vehicle, destination)
                 })
@@ -186,8 +201,8 @@ function createDialog(message) {
 
 }
 
-async function getCurrentMoney(){
-    const response = await apiCall("money","");
+async function getCurrentMoney() {
+    const response = await apiCall("money", "");
 
 
     const p = document.querySelector("#money")
@@ -245,16 +260,20 @@ const quiz = document.querySelector(".quiz")
 for (let button of quizbuttons) {
     button.addEventListener("click", async function (evt) {
         evt.preventDefault();
-        const url = `https://restcountries.com/v3.1/name/${playerLocation}`
+        const url = `https://api.restcountries.com/countries/v5?q=${playerLocation}`;
         try {
-            const response = await fetch(url);
+            const response = await fetch(url, {
+                headers: {
+                    "Authorization": "Bearer rc_live_5c1ca315a81b49709d37a10b01c116fa"
+                }
+            });
             const json_data = await response.json();
             const capital = json_data[0]["capital"][0]
             if (button.innerHTML === capital) {
                 console.log("You guessed right")
             } else {
                 console.log("You guessed wrong")
-                quiz.style.display= "none";
+                quiz.style.display = "none";
             }
         } catch (error) {
             console.log("error.message")

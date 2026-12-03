@@ -4,14 +4,12 @@ EuropeYard is an interactive geography-based game where players chase Mister X a
 The game combines geography, strategy, and randomness to create an entertaining experience while helping players learn about European countries, their neighbours, and their geographical connections.
 
 
-## Screenshots
+## 📸 Screenshots
 
 **Live Demo:** Coming soon — the deployment URL is not available yet.
 
 ### Game Interface
 ![Game1](images/Game1.png)
-
-### Country Selection
 ![Game2](images/Game2.png)
 
 
